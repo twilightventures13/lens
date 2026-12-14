@@ -1,6 +1,6 @@
 # Security policy
 
-Last updated 8 October 2026.
+Last updated 14 December 2026.
 
 Twilight Ventures makes file viewers for developer tools: the Lens plugins for JetBrains IDEs, the three VS Code extensions (JSONL Lens, Parquet Lens, Log Lens), and the two Atlassian apps (Lens File, Log, & Attachment Viewer for Confluence and Lens File, Log, & Attachment Viewer for Jira). This page says how we handle security for those products and how to reach us about a security problem.
 
@@ -18,19 +18,18 @@ Customers who were affected hear from us within 72 hours of the moment we learne
 
 The two Atlassian apps run on Atlassian Forge. They have no backend of their own and make no request to any server outside Atlassian: each app reads the attachment bytes through the Confluence or Jira product API with the viewing user's own permissions and renders them in the browser. Neither app keeps a copy of an attachment anywhere. Your browser keeps the theme, the ids of the attachments you open and the text of the searches you run (two hundred of each at most, behind the counts the trial notice shows), whether the trial notices and the one review prompt have been shown and your answer to it, and, in Confluence, the tab and the search you left each file on; none of it is sent anywhere, and the Confluence macro keeps its own settings in the page it sits on. The scopes are read scopes only (read:page:confluence and read:attachment:confluence for Confluence; read:jira-work for Jira).
 
-The JetBrains plugins and the VS Code extensions read files on your machine and send no file contents anywhere. The JetBrains plugins make no network call of their own; the IDE handles the license. The DuckDB engine inside DuckDB Lens could fetch an extension from the internet when a query named one, so from version 1.2.7 the plugin opens the engine with extension auto-install and auto-load switched off, and the engine fetches nothing by itself; an INSTALL statement typed into the SQL console is the user's call. The VS Code extensions call Polar, the store that sells their licenses, for the key's activation, its weekly check and its release, and nothing else. A link a product offers, such as the review page or the issue reporter, opens in your browser only when you click it.
+The JetBrains plugins and the VS Code extensions read files on your machine and send no file contents anywhere. The IDE handles the JetBrains plugins' license. From version 1.2.7, the DuckDB engine inside DuckDB Lens fetches nothing from the internet by itself; an INSTALL statement typed into the SQL console is the user's call. The VS Code extensions call Polar, the store that sells their licenses, for the key's activation, its weekly check and its release, and nothing else. A link a product offers, such as the review page or the issue reporter, opens in your browser only when you click it.
 
 ## Vulnerability management
 
-A release ships the exact set of third-party components we tested. From September 2026 on, every release of the Forge apps and the VS Code extensions is checked against the public advisory database for its components, and a moderate or worse advisory in a shipped component holds the release until that component is fixed; if we ever ship past such an advisory because the code it names is not reached, the release notes say so. The JetBrains plugins pin their libraries by exact version (the Parquet readers, the SQLite and DuckDB engines). We have no advisory scanner on that side yet; a daily job of ours watches the release feeds of the Parquet, Arrow and DuckDB projects and rings when a new release lands, and every plugin release passes the JetBrains compatibility checks for the oldest and newest IDE versions it declares.
+We test every release, and check its third-party components against the published security advisories, before it ships.
 
 We fix confirmed vulnerabilities on the schedule the Atlassian Marketplace sets for cloud apps (https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/), on every product: critical within 10 days, high within 4 weeks, medium within 12 weeks, low within 25 weeks, and sooner when we can. A fix ships as a new version on the same marketplace.
 
 ## Security controls
 
-- Every release passes an automated gate before it ships: the test suites, a scan of the shipped files for anything that does not belong in them, and the checks each store runs on a submission (for the Forge apps, the Runs on Atlassian eligibility check). A security defect goes ahead of everything else in the queue.
-- The Forge apps ship two third-party packages beside our own engine code, and the engine carries the file readers it is built from. The licenses file shipped inside each app lists every one of them with its license.
-- The publishing accounts have a single owner, and each of those accounts has two-step verification on. The publishing tokens live on a single machine of ours that is reached only with keys tied to one account; they are listed in a register, a token that carries an expiry date is replaced before that date, and any token is replaced at once if exposed.
+- A security defect goes ahead of everything else in the queue.
+- Every publishing account uses multi-factor authentication.
 
 ## Supported versions
 

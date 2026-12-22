@@ -26,7 +26,9 @@ for f in PRIVACY.md SECURITY.md; do
       'viewers make no network calls' 'one network call in any' 'keeps only the theme'; do
     flat "$f" | grep -qiF -- "$phrase" && hit "$f" "says \"$phrase\""
   done
-  for app in 'Lens File, Log, & Attachment Viewer for Confluence' 'Lens File, Log, & Attachment Viewer for Jira'; do
+  apps=('Lens File, Log, & Attachment Viewer for Confluence' 'Lens File, Log, & Attachment Viewer for Jira')
+  [ "$f" = PRIVACY.md ] && apps=('Data Lens: Excel, Log, CSV Viewer & Editor for Confluence' 'Data Lens: Excel, Log, CSV Viewer & Editor for Jira')
+  for app in "${apps[@]}"; do
     flat "$f" | grep -qF -- "$app" || hit "$f" "does not name $app"
   done
   extensions=$(flat "$f" | grep -o 'VS Code extensions ([^)]*)')

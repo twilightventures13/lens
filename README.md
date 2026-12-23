@@ -82,10 +82,10 @@ as it grows is free, and following only the lines that match a query is Pro. Eac
 JetBrains plugin comes with its own free Pro trial, and a year of continuous
 subscription earns JetBrains' perpetual fallback license: the version available when
 that year started stays yours for good. The VS Code builds of JSONL Lens, Parquet
-Lens and Log Lens are free to use as well; their Pro is one Lens Pro subscription,
+Lens, and Log Lens are free to use as well; their Pro is one Lens Pro subscription,
 USD 4.90 a month or 49 a year for personal use and 9.90 a month or 99 a year for
-business, one key that covers all three, and each machine gets a 30-day Pro trial with
-no key to enter.
+business, one key that covers all three. Each of the three has its own 7-day Pro trial
+on each machine, with no key to enter.
 
 ## Bugs and requests
 

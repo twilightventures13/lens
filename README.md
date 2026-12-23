@@ -79,7 +79,7 @@ its class histogram sorts and filters for free. Pro is the paid tier. What it ad
 differs per plugin, so each listing spells out its own split (for example filter
 queries, exports, stats, global sort, filtered follow). On Log Lens, following a log
 as it grows is free, and following only the lines that match a query is Pro. Each
-JetBrains plugin comes with its own free 30-day Pro trial, and a year of continuous
+JetBrains plugin comes with its own free Pro trial, and a year of continuous
 subscription earns JetBrains' perpetual fallback license: the version available when
 that year started stays yours for good. The VS Code builds of JSONL Lens, Parquet
 Lens and Log Lens are free to use as well; their Pro is one Lens Pro subscription,
